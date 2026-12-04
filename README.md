@@ -12,6 +12,11 @@
 2. Create a Kado API key at [kado.so](https://kado.so).
 3. In Dify, go to **Settings → Model Providers → Kado**, paste your `KADO_API_KEY`, and save.
 
+## Connection Requirements
+
+- Outbound HTTPS access to `https://api.kado.so/v1` (or your configured custom endpoint).
+- A valid Kado API key (`KADO_API_KEY`).
+
 ## Models
 
 | Model ID | Context Window | Pricing |

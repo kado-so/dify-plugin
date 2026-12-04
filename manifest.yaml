@@ -4,6 +4,8 @@ author: kado-so
 name: kado
 icon: icon.svg
 privacy: PRIVACY.md
+repo: https://github.com/kado-so/dify-plugin
+contact: vaishnav@kado.so
 label:
   en_US: Kado
   zh_Hans: Kado
@@ -37,6 +39,9 @@ meta:
     language: python
     version: "3.12"
     entrypoint: main
-  minimum_dify_version: null
+  minimum_dify_version: "1.0.0"
+network:
+  domains:
+    - api.kado.so
 created_at: 2026-12-04T07:15:00.000000000Z
 verified: false
