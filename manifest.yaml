@@ -1,0 +1,42 @@
+version: 0.1.0
+type: plugin
+author: kado-so
+name: kado
+icon: icon.svg
+privacy: PRIVACY.md
+label:
+  en_US: Kado
+  zh_Hans: Kado
+  ja_JP: Kado
+  pt_BR: Kado
+description:
+  en_US: Ad-subsidized, OpenAI-compatible LLM gateway for end-user applications. Permanent $0 free tier with no credit card required.
+  zh_Hans: 面向终端用户应用的 OpenAI 兼容免费 LLM 网关，永久免费，无需信用卡。
+  ja_JP: エンドユーザーアプリ向けの OpenAI 互換 LLM ゲートウェイ。クレジットカード不要の永久無料枠。
+  pt_BR: Gateway LLM compatível com OpenAI para aplicativos de usuário final. Plano gratuito permanente sem cartão de crédito.
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: true
+      llm: true
+      text_embedding: false
+      rerank: false
+      tts: false
+      speech2text: false
+      moderation: false
+plugins:
+  models:
+    - provider/kado.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2026-12-04T07:15:00.000000000Z
+verified: false

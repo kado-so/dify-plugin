@@ -1,0 +1,71 @@
+provider: kado
+label:
+  en_US: "Kado"
+description:
+  en_US: "Ad-subsidized, OpenAI-compatible LLM gateway for end-user applications."
+  zh_Hans: "面向终端用户应用的 OpenAI 兼容免费 LLM 网关。"
+  ja_JP: "エンドユーザーアプリ向けの OpenAI 互換 LLM ゲートウェイ。"
+icon_small:
+  en_US: "icon.svg"
+icon_large:
+  en_US: "icon.svg"
+background: "#F3F4F6"
+help:
+  title:
+    en_US: "Get your API Key from Kado"
+    zh_Hans: "从 Kado 获取 API Key"
+    ja_JP: "Kado から API キーを取得"
+  url:
+    en_US: "https://kado.so"
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+  - customizable-model
+model_credential_schema:
+  model:
+    label:
+      en_US: Model Name
+      zh_Hans: 模型名称
+      ja_JP: モデル名
+    placeholder:
+      en_US: kado
+      zh_Hans: kado
+      ja_JP: kado
+  credential_form_schemas:
+    - variable: kado_api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Kado API Key (kado_live_...)
+        zh_Hans: 输入您的 Kado API Key (kado_live_...)
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: kado_api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Kado API Key (kado_live_...)
+        zh_Hans: 输入您的 Kado API Key (kado_live_...)
+    - variable: endpoint_url
+      label:
+        en_US: API Base URL
+        zh_Hans: API Base URL
+      type: text-input
+      required: false
+      placeholder:
+        en_US: https://api.kado.so/v1
+        zh_Hans: https://api.kado.so/v1
+models:
+  llm:
+    predefined:
+      - "models/llm/*.yaml"
+extra:
+  python:
+    provider_source: provider/kado.py
+    model_sources:
+      - "models/llm/llm.py"
