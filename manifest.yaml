@@ -41,8 +41,8 @@ meta:
     entrypoint: main
   minimum_dify_version: "1.0.0"
 tags:
-  - llm
-  - model_provider
+  - productivity
+  - utilities
 network:
   domains:
     - api.kado.so
