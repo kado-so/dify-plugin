@@ -27,6 +27,43 @@ parameter_rules:
     use_template: presence_penalty
   - name: response_format
     use_template: response_format
+  - name: enable_web_search
+    label:
+      en_US: Built-in Web Search
+      zh_Hans: 内置网页搜索
+    type: boolean
+    default: true
+    required: false
+    help:
+      en_US: Enable Kado's built-in web search on Managed Free requests. Disable to send x-kado-web-search: off.
+      zh_Hans: 在托管免费请求上启用 Kado 内置网页搜索。禁用时将发送 x-kado-web-search: off。
+  - name: safety_identifier_override
+    label:
+      en_US: Safety Identifier Override
+      zh_Hans: Safety Identifier 覆盖值
+    type: string
+    required: false
+    help:
+      en_US: Optional opaque per-end-user ID (hash or UUID, never raw PII) to override Dify's user ID for per-user rate-limit scaling.
+      zh_Hans: 可选的匿名终端用户 ID（哈希或 UUID，切勿传明文 PII），用于覆盖 Dify 的 user ID 以按用户扩展限流。
+  - name: user_country
+    label:
+      en_US: User Country (ISO-2)
+      zh_Hans: 用户国家代码（ISO-2）
+    type: string
+    required: false
+    help:
+      en_US: Optional ISO-2 country code (e.g. US, IN) forwarded in metadata for locality-aware answers and web search.
+      zh_Hans: 可选的 ISO-2 国家代码（如 US、IN），通过 metadata 传递以支持本地化回答和搜索。
+  - name: user_region
+    label:
+      en_US: User Region
+      zh_Hans: 用户地区
+    type: string
+    required: false
+    help:
+      en_US: Optional region/state (e.g. CA) forwarded in metadata for locality-aware answers and web search.
+      zh_Hans: 可选的州/省地区（如 CA），通过 metadata 传递以支持本地化回答和搜索。
 pricing:
   input: '0'
   output: '0'

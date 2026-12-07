@@ -2,9 +2,9 @@ provider: kado
 label:
   en_US: "Kado"
 description:
-  en_US: "Ad-subsidized, OpenAI-compatible LLM gateway for end-user applications."
-  zh_Hans: "面向终端用户应用的 OpenAI 兼容免费 LLM 网关。"
-  ja_JP: "エンドユーザーアプリ向けの OpenAI 互換 LLM ゲートウェイ。"
+  en_US: "Ad-subsidized, OpenAI-compatible LLM gateway for end-user applications with automatic overflow fallback, per-user safety_identifier scaling, locality metadata, and built-in web search controls."
+  zh_Hans: "面向终端用户应用的 OpenAI 兼容免费 LLM 网关，支持自动溢出回退、按用户限流扩展、地区元数据与内置网页搜索控制。"
+  ja_JP: "自動オーバーフローフォールバック、ユーザー単位のレート制限拡張、地域メタデータ、組み込みWeb検索制御を備えたエンドユーザー向けLLMゲートウェイ。"
 icon_small:
   en_US: "icon.svg"
 icon_large:
@@ -51,15 +51,74 @@ provider_credential_schema:
       placeholder:
         en_US: Enter your Kado API Key (kado_live_...)
         zh_Hans: 输入您的 Kado API Key (kado_live_...)
+    - variable: pool
+      label:
+        en_US: Pool Slug (Optional)
+        zh_Hans: Pool 标识（可选）
+      type: text-input
+      required: false
+      placeholder:
+        en_US: e.g. travel-app (routes to /p/<pool>/v1)
+        zh_Hans: 例如 travel-app（路由至 /p/<pool>/v1）
     - variable: endpoint_url
       label:
-        en_US: API Base URL
-        zh_Hans: API Base URL
+        en_US: API Base URL (Optional)
+        zh_Hans: API Base URL（可选）
       type: text-input
       required: false
       placeholder:
         en_US: https://api.kado.so/v1
         zh_Hans: https://api.kado.so/v1
+    - variable: auto_overflow_fallback
+      label:
+        en_US: Auto Fallback to kado-overflow on 429
+        zh_Hans: 429 限流时自动回退至 kado-overflow
+      type: select
+      required: false
+      default: "enabled"
+      options:
+        - value: "enabled"
+          label:
+            en_US: Enabled (retry kado on kado-overflow on 429)
+            zh_Hans: 启用（429 时自动回退至 kado-overflow）
+        - value: "disabled"
+          label:
+            en_US: Disabled (surface 429 immediately)
+            zh_Hans: 禁用（直接返回 429 错误）
+    - variable: notify_on_fallback_or_limit
+      label:
+        en_US: Inline Notice on Overflow / 429 Details
+        zh_Hans: 溢出回退与 429 限流提示
+      type: select
+      required: false
+      default: "disabled"
+      options:
+        - value: "disabled"
+          label:
+            en_US: Disabled (silent fallback)
+            zh_Hans: 禁用（静默回退）
+        - value: "enabled"
+          label:
+            en_US: Enabled (append overflow notice in response & enrich 429 errors)
+            zh_Hans: 启用（在响应中附加回退提示并增强 429 错误信息）
+    - variable: default_country
+      label:
+        en_US: Default User Country (Optional, ISO-2)
+        zh_Hans: 默认用户国家代码（可选，ISO-2）
+      type: text-input
+      required: false
+      placeholder:
+        en_US: e.g. US, IN, GB
+        zh_Hans: 例如 US、IN、GB
+    - variable: default_region
+      label:
+        en_US: Default User Region (Optional)
+        zh_Hans: 默认用户地区（可选）
+      type: text-input
+      required: false
+      placeholder:
+        en_US: e.g. CA, NY
+        zh_Hans: 例如 CA、NY
 models:
   llm:
     predefined:
