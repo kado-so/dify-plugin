@@ -40,6 +40,9 @@ meta:
     version: "3.12"
     entrypoint: main
   minimum_dify_version: "1.0.0"
+tags:
+  - llm
+  - model_provider
 network:
   domains:
     - api.kado.so
