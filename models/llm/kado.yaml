@@ -35,8 +35,8 @@ parameter_rules:
     default: true
     required: false
     help:
-      en_US: Enable Kado's built-in web search on Managed Free requests. Disable to send x-kado-web-search: off.
-      zh_Hans: 在托管免费请求上启用 Kado 内置网页搜索。禁用时将发送 x-kado-web-search: off。
+      en_US: "Enable Kado's built-in web search on Managed Free requests. Disable to send x-kado-web-search: off."
+      zh_Hans: "在托管免费请求上启用 Kado 内置网页搜索。禁用时将发送 x-kado-web-search: off。"
   - name: safety_identifier_override
     label:
       en_US: Safety Identifier Override
