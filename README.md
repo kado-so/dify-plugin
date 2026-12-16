@@ -2,10 +2,16 @@
 
 [Kado](https://kado.so) is an advertising-funded, OpenAI-compatible LLM gateway built for end-user applications (consumer chat, Q&A, search, and product assistants).
 
-## Plugin Capabilities (Beyond Plain OpenAI-Compatible Forwarding)
+## Upgrading from 0.1.0
 
-- **Automatic `kado` → `kado-overflow` fallback & 429 resilience:** When enabled in provider settings, HTTP `429` / fair-use limit responses on `kado` automatically retry on `kado-overflow` and surface structured `Retry-After` guidance when limits are exhausted.
-- **Optional inline overflow notifications:** Toggle **Inline Notice on Overflow / 429 Details** in provider settings to append a notice in Dify's response stream when a turn falls back to `kado-overflow` and enrich `429` errors with `safety_identifier` tips.
+Kado now serves all managed requests on Kado Standard. If your chatbot, workflow or agent uses `kado-overflow`, switch it to `kado`. Keep your existing API key.
+
+The plugin no longer retries HTTP 429 responses on another model. Dify receives the original rate-limit error. Follow the retry guidance in the error when available. You can leave old fallback and notification settings in place. The plugin ignores them.
+
+See the [model documentation](https://kado.so/docs/products/llm#models).
+
+## Plugin capabilities
+
 - **Pool routing:** Configure an optional **Pool Slug** in provider settings to route requests to `https://api.kado.so/p/<pool>/v1`.
 - **Per-user `safety_identifier` & locality `metadata`:** Forwards Dify's end-user `user` ID (or an explicit `safety_identifier_override` parameter) so rate limits scale per user, plus optional `country` / `region` metadata for localized answers and web search.
 - **Built-in web search control:** Per-model `enable_web_search` toggle (`x-kado-web-search: off` when disabled).
@@ -14,7 +20,8 @@
 
 1. Install this plugin in Dify (via the Dify Marketplace or **Install from GitHub**).
 2. Create a Kado API key at [kado.so](https://kado.so).
-3. In Dify, go to **Settings → Model Providers → Kado**, paste your `KADO_API_KEY`, configure optional pool / fallback / notification settings, and save.
+3. In Dify, go to **Settings → Model Providers → Kado**, paste your `KADO_API_KEY`, optionally enter a pool slug, and save.
+4. Select `kado` in your chatbot, workflow or agent.
 
 ## Connection Requirements
 
@@ -26,7 +33,6 @@
 | Model ID | Context Window | Pricing |
 | :--- | :--- | :--- |
 | `kado` | 128K | $0.00 |
-| `kado-overflow` | 128K | $0.00 |
 
 You can also add any BYOK/custom model ID configured in your Kado workspace.
 
